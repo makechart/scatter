@@ -1,5 +1,12 @@
 # Change Logs
 
+## v0.0.8
+
+ - legend at the bottom: the y axis column fits its tick labels ( `fit-content` as with the legend on the right ). it was a
+   fixed 2em, so long tick labels ( e.g. 4,000,000 ) ran over the plot
+ - add test case `legend:bottom,big-y` ( the y axis doesn't overlap the plot )
+
+
 ## v0.0.7
 
  - add `tabinfo`: descriptions ( en / zh-TW ) of the config sections, shown on the section tabs in the makechart style panel ( needs @plotdb/chart >= 3.17.0 )
