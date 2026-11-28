@@ -20,6 +20,10 @@ seeded = (c) ->
   Math.random = mctest.random 1
   c.resize!; c.render!
 unseed = -> Math.random = _random
+# 圖例在下方: y 軸欄依刻度文字寬度, 不跟繪圖區重疊 ( 原本寫死 2em, 長的刻度文字蓋到繪圖區 )
+no-overlap = (c) ->
+  [y, v] = [c.layout.get-box(\yaxis), c.layout.get-box(\view)]
+  if y.x + y.width > v.x + 1 => throw new Error("yaxis ( #{Math.round y.x}+#{Math.round y.width} ) overlaps view ( x #{Math.round v.x} )")
 # legend.select 不發事件, 照 scatter 的 legend select handler 重畫
 pick = (keys) -> (c) ->
   c.legend.select keys
@@ -31,6 +35,11 @@ mctest.suite do
     many: mk 60
     few: mk 8
     plain: plain 30
+    # y 很大: 刻度文字長 ( 例如 4,000,000 )
+    big: do ->
+      d = mk 30, 7
+      d.raw.map -> it.y = it.y * 100000
+      d
     # host 把沒用到的維度綁到不存在的欄位 ( makechart connector 的作法 )
     none:
       raw: [{n: \a, x: 1, y: 2}, {n: \b, x: 2, y: 4}, {n: \c, x: 3, y: 3}]
@@ -52,6 +61,7 @@ mctest.suite do
     * name: "no-regression", data: \many, config: {regression: {enabled: false}}
     * name: "dot", data: \many, config: {dot: {min-radius: 2, max-radius: 12, opacity: 0.4, stroke: \#f00, stroke-width: 2}}
     * name: "legend:bottom", data: \many, config: {legend: {position: \bottom}}
+    * name: "legend:bottom,big-y", data: \big, config: {legend: {position: \bottom}, yaxis: {label: {format: ',.0f'}}}, steps: [no-overlap]
     * name: "legend:pick", data: \many, steps: pick <[Apple Peach]>
     * name: "focus", data: \many, steps: (c) -> c.fire \focus, names: ["Node 3", "Node 7"]
     * name: "update", data: \many, steps: (c) -> d = mk 40, 9; c.set-raw d.raw, d.binding
