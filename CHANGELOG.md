@@ -1,5 +1,10 @@
 # Change Logs
 
+## v0.0.9
+
+ - specify the `@makechart/base` version in `extend` ( `^0.2.2` ), instead of always loading the latest base ( main )
+
+
 ## v0.0.8
 
  - legend at the bottom: the y axis column fits its tick labels ( `fit-content` as with the legend on the right ). it was a

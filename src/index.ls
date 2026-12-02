@@ -187,7 +187,7 @@ get-label-force = (d3) ->
 module.exports =
   pkg:
     # lite: 不帶 d3 的 base. 補間改用 chart.anim, 可以逐格錄影 ( 見 @plotdb/chart utils/anim )
-    extend: {name: "@makechart/base", path: "lite/index.html"}
+    extend: {name: "@makechart/base", version: "^0.2.2", path: "lite/index.html"}
     # 標籤排版用 d3-force / d3-quadtree ( 不需要 d3 core, 依相依順序載入 )
     dependencies: [
     * name: \d3-dispatch, version: "3.0.1", path: "dist/d3-dispatch.min.js", async: false
