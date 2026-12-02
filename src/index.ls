@@ -386,6 +386,8 @@ mod = ({context, t}) ->
     }
   destroy: -> if @tip => @tip.destroy!
   parse: ->
+    # 換資料後舊類別不再佔著色號 ( 配色在 resize 裡依資料順序分配 )
+    @tint.reset!
     # 綁了但欄位不存在 ( 例如 host 把沒用到的維度綁到空欄位 ) 當作沒綁, 不然 legend 會出現 undefined 一項
     @has = {}
     for k in <[cat size label]> => @has[k] = !!@binding[k] and @data.some(-> it[k]?)
@@ -421,6 +423,9 @@ mod = ({context, t}) ->
     @root.querySelector('.pdl-layout').classList.toggle \xaxis-center, @cfg.xaxis.center == true
     @root.querySelector('.pdl-layout').classList.toggle \yaxis-center, @cfg.yaxis.center == true
     @legend.config @cfg.legend
+    # 配色依類別在資料裡出現的順序先分好 ( 圖例照 parsed, 是依大小排過的 ), 不讓圖例先拿.
+    # 上面已 set 整個色盤, tag 指定的類別先佔好它的顏色. key 跟點一致 ( 沒有類別的用 '' )
+    if @has.cat => Array.from(new Set(@data.map -> it.cat)).map ~> @tint.get(if it? => it else '')
     ticks = if !@has.cat => []
     else Array.from(new Set(@parsed.map -> it.cat)).map -> {key: it, text: it}
     @legend.data ticks
