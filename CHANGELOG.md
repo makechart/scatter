@@ -1,5 +1,10 @@
 # Change Logs
 
+## v0.0.10
+
+ - fix bug: colors were never reset, and the legend ( sorted by size ) took colors first. colors are now reset on new data and assigned in the order categories first appear in the data ( the legend order is unchanged ). palette tags still decide the colors of the tagged items. snapshots updated
+
+
 ## v0.0.9
 
  - specify the `@makechart/base` version in `extend` ( `^0.2.2` ), instead of always loading the latest base ( main )
