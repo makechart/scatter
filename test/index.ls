@@ -100,3 +100,14 @@ mctest.suite do
               for j from 0 til 10 => c.anim.step 16
               ctx.capture "f#{i * 10}"
         * unseed
+
+# 樣式預設集 ( mod.styles ): 直接拿 mod 裡的 config 套, 跟網站一樣只合併部分設定
+style = (id) -> (c) ->
+  c.config c.mod.styles.find(-> it.id == id).config
+  c.resize!
+  c.render!
+mctest.suite do
+  size: [560, 400]
+  data: {full: mk(60, 3)}
+  cases: <[default grid soft outline minimal]>.map (id) ->
+    name: "style-#id", data: \full, steps: [style(id)]

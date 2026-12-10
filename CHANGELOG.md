@@ -1,5 +1,9 @@
 # Change Logs
 
+## v0.0.11
+
+ - add style presets ( `mod.styles` ): `default`, `grid`, `soft`, `outline` ( white outline ), `minimal`
+
 ## v0.0.10
 
  - fix bug: colors were never reset, and the legend ( sorted by size ) took colors first. colors are now reset on new data and assigned in the order categories first appear in the data ( the legend order is unchanged ). palette tags still decide the colors of the tagged items. snapshots updated

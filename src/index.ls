@@ -250,6 +250,34 @@ mod = ({context, t}) ->
       cat: {key: \c}
       name: {key: \name}
       order: {key: \o}
+  # 樣式預設集: 網站先把設定重設成預設值, 再深度合併 config. 所以只寫跟預設不同的部分
+  styles:
+    * id: \default, name: {en: "Default", "zh-TW": "預設"}, config: {}
+    # 兩軸格線, 有格線就不要刻度線; 不畫迴歸線
+    * id: \grid, name: {en: "Grid", "zh-TW": "格線"}
+      config:
+        xaxis: {grid: {enabled: true}, tick: {inner: 0}}
+        yaxis: {grid: {enabled: true}, tick: {inner: 0}}
+        regression: {enabled: false}
+    # 半透明、沒有外框的大點, 重疊處自然變深
+    * id: \soft, name: {en: "Soft", "zh-TW": "柔和"}
+      config:
+        dot: {opacity: 0.45, stroke-width: 0, max-radius: 9}
+        regression: {enabled: false}
+    # 大的實心點加白邊, 重疊處留一道白縫, 點多時也分得開
+    * id: \outline, name: {en: "White outline", "zh-TW": "白邊"}
+      config:
+        dot: {opacity: 0.95, stroke: \#ffffff, stroke-width: 2, min-radius: 2, max-radius: 11}
+        xaxis: {grid: {enabled: true}, tick: {inner: 0}, baseline: {show: false}}
+        yaxis: {grid: {enabled: true}, tick: {inner: 0}, baseline: {show: false}}
+    # 極簡: 沒有軸線、刻度、軸標題與迴歸線, 圖例在下
+    * id: \minimal, name: {en: "Minimal", "zh-TW": "極簡"}
+      config:
+        dot: {opacity: 0.8, stroke-width: 0}
+        xaxis: {baseline: {show: false}, tick: {inner: 0}, caption: {show: false}}
+        yaxis: {baseline: {show: false}, tick: {inner: 0}, caption: {show: false}}
+        regression: {enabled: false}
+        legend: {position: \bottom, actions: false}
   config: {
     legend: {} <<< chart.utils.config.preset.legend
     tip: {} <<< chart.utils.config.preset.tip
